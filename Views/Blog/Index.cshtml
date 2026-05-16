@@ -1,0 +1,25 @@
+﻿@model List<BlogPostApp.Models.Post>
+
+<h1 class="mb-4">Blog Posts</h1>
+
+@foreach (var post in Model)
+{
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <a asp-controller="Blog"
+               asp-action="Details"
+               asp-route-id="@post.Id"
+               class="text-decoration-none">
+                <h5 class="card-title">@post.Title</h5>
+            </a>
+
+            <p class="card-text">
+    @Html.Raw(post.Content.Replace("\r\n", "<br />").Replace("\n", "<br />"))
+</p>
+
+            <p class="text-muted mb-0">
+                <em>By @post.Author</em>
+            </p>
+        </div>
+    </div>
+}

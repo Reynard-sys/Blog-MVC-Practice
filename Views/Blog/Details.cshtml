@@ -1,0 +1,9 @@
+﻿@model BlogPostApp.Models.Post
+
+<h1>@Model.Title</h1>
+
+<p><strong>Author:</strong> @Model.Author</p>
+
+<p>@Model.Content</p>
+
+<a asp-controller="Blog" asp-action="Index">Back to Blog Posts</a>
